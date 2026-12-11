@@ -11,15 +11,15 @@ buttons.forEach(button => {
 });
 
 function getComputerChoice() {
-    let randomNumber = Math.floor(Math.random() * 100 + 1);
-
-    if (randomNumber <= 33) {
-        return "rock";
-    } else if (randomNumber > 33 && randomNumber <= 66) {
-        return "paper";
-    } else if (randomNumber > 66) {
-        return "scissors";
-    }
+    let randomNumber = Math.floor(Math.random() * 3) + 1;
+    switch (randomNumber) {
+        case 1:
+            return "rock";
+        case 2:
+            return "paper";
+        case 3:
+            return "scissors";
+    };
 }
 
 function playRound(humanChoice, computerChoice) {
