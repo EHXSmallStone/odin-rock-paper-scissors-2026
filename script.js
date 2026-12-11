@@ -1,4 +1,4 @@
-const buttons = document.querySelectorAll('button');
+const buttons = document.querySelectorAll('button.choice');
 const confrontation = document.querySelector('#confrontation');
 const result = document.querySelector('#result');
 const gameResult = document.querySelector('#game-result');
@@ -57,14 +57,33 @@ let humanScore = 0;
 let computerScore = 0;
 
 function checkResult() {
-    if (humanScore === 5 || computerScore === 5) {
-        if (humanScore > computerScore) {
-            gameResult.textContent = "You win the game!";
-        } else if (humanScore < computerScore) {
-            gameResult.textContent = "You lose the game";
-        }
-        humanScore = 0;
-        computerScore = 0;
-        buttons.forEach(button => button.remove());
-    };
+    if (humanScore === 5 || computerScore === 5) endGame();
+};
+
+function endGame() {
+    if (humanScore > computerScore) {
+        gameResult.textContent = "You win the game!";
+    } else if (humanScore < computerScore) {
+        gameResult.textContent = "You lose the game";
+    }
+    humanScore = 0;
+    computerScore = 0;
+    buttons.forEach(button => button.remove());
+    addReplayBtn();
+};
+
+function addReplayBtn() {
+    const replayBtn = document.createElement('button');
+    replayBtn.textContent = "Replay";
+
+    const buttonsContainer = document.querySelector('#buttons-container');
+    buttonsContainer.appendChild(replayBtn);
+    
+    replayBtn.addEventListener('click', () => {
+        const displayElements = document.querySelectorAll('#display-container div');
+        displayElements.forEach(element => element.textContent = "");
+        confrontation.textContent = 'Human VS Computer';
+        replayBtn.remove();
+        buttons.forEach(button => buttonsContainer.appendChild(button));
+    });
 };
