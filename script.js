@@ -1,6 +1,7 @@
 const buttons = document.querySelectorAll('button');
 const confrontation = document.querySelector('#confrontation');
 const result = document.querySelector('#result');
+const gameResult = document.querySelector('#game-result');
 const score = document.querySelector('#score');
 
 buttons.forEach(button => {
@@ -48,21 +49,22 @@ function playRound(humanChoice, computerChoice) {
         ++computerScore;
     }
     
-    score.textContent = `Your Score: ${humanScore}\nComputer Score: ${computerScore}`;
-}
+    score.textContent = `Your Score: ${humanScore} Computer Score: ${computerScore}`;
+    checkResult();
+};
 
 let humanScore = 0;
 let computerScore = 0;
 
-/*
-if (humanScore === computerScore) {
-    console.log("The game is a draw");
-    alert("The game is a draw");
-} else if (humanScore > computerScore) {
-    console.log("You win the game!");
-    alert("You win the game!");
-} else if (humanScore < computerScore) {
-    console.log("You lose the game");
-    alert("You lose the game");
-}
-*/
+function checkResult() {
+    if (humanScore === 5 || computerScore === 5) {
+        if (humanScore > computerScore) {
+            gameResult.textContent = "You win the game!";
+        } else if (humanScore < computerScore) {
+            gameResult.textContent = "You lose the game";
+        }
+        humanScore = 0;
+        computerScore = 0;
+        buttons.forEach(button => button.remove());
+    };
+};
