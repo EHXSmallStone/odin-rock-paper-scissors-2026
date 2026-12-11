@@ -1,0 +1,53 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 98vh;
+    justify-content: space-around;
+    align-items: center;
+}
+
+/*
+#heading,
+#display-container,
+#buttons-container {
+    border: 3px solid black;
+}
+*/
+
+#heading h1 {
+    font-size: 4rem;
+}
+
+#display-container {
+    height: 240px;
+    text-align: center;
+}
+
+#display-container div {
+    margin-bottom: 16px;
+}
+
+#confrontation {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+#game-result {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-top: 4rem;
+}
+
+#buttons-container {
+    min-height: 160px;
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+#buttons-container button {
+    font-size: 2rem;
+    padding: 0.5rem;
+    width: 185px;
+}

@@ -82,7 +82,7 @@ function addReplayBtn() {
     replayBtn.addEventListener('click', () => {
         const displayElements = document.querySelectorAll('#display-container div');
         displayElements.forEach(element => element.textContent = "");
-        confrontation.textContent = 'Human VS Computer';
+        confrontation.textContent = 'HUMAN vs COMPUTER';
         replayBtn.remove();
         buttons.forEach(button => buttonsContainer.appendChild(button));
     });
