@@ -1,4 +1,7 @@
 const buttons = document.querySelectorAll('button');
+const confrontation = document.querySelector('#confrontation');
+const result = document.querySelector('#result');
+const score = document.querySelector('#score');
 
 buttons.forEach(button => {
     button.addEventListener('click', e => {
@@ -19,33 +22,33 @@ function getComputerChoice() {
 }
 
 function playRound(humanChoice, computerChoice) {
-    console.log(` \n${humanChoice.toUpperCase()} vs ${computerChoice.toUpperCase()}`);
+    confrontation.textContent = `${humanChoice.toUpperCase()} vs ${computerChoice.toUpperCase()}`;
 
     if (humanChoice === "rock" && computerChoice === "rock"
     || humanChoice === "paper" && computerChoice === "paper"
     || humanChoice === "scissors" && computerChoice === "scissors") {
-        console.log(`It's a tie!`);
+        result.textContent = "It's a tie!";
     } else if (humanChoice === "rock" && computerChoice === "scissors") {
-        console.log(`You win! Rock beats Scissors`);
+        result.textContent = "You win! Rock beats Scissors";
         ++humanScore;
     } else if (humanChoice === "paper" && computerChoice === "rock") {
-        console.log(`You win! Paper beats Rock`);
+        result.textContent = "You win! Paper beats Rock";
         ++humanScore;
     } else if (humanChoice === "scissors" && computerChoice === "paper") {
-        console.log(`You win! Scissors beats Paper`);
+        result.textContent = "You win! Scissors beats Paper";
         ++humanScore;
     } else if (humanChoice === "rock" && computerChoice === "paper") {
-        console.log(`You lose! Paper beats Rock`);
+        result.textContent = "You lose! Paper beats Rock";
         ++computerScore;
     } else if (humanChoice === "paper" && computerChoice === "scissors") {
-        console.log(`You lose! Scissors beats Paper`);
+        result.textContent = "You lose! Scissors beats Paper";
         ++computerScore;
     } else if (humanChoice === "scissors" && computerChoice === "rock") {
-        console.log(`You lose! Rock beats Scissors`);
+        result.textContent = "You lose! Rock beats Scissors";
         ++computerScore;
     }
-
-    console.log(`Your Score: ${humanScore}\nComputer Score: ${computerScore}`);
+    
+    score.textContent = `Your Score: ${humanScore}\nComputer Score: ${computerScore}`;
 }
 
 let humanScore = 0;
